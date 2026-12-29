@@ -59,6 +59,22 @@ npm run format     # Prettier 格式化 src/
 | `/basics` | 基础教学 | 结构/六面与配色/18 种记法/观察方向/完整流程；记法可在真实 3D 上演示 |
 | `/practice` | 练习中心 | 随机合法打乱、计时、手动还原、步数统计、个人最佳、localStorage 历史 |
 
+## 界面预览
+
+> 以下均为系统真实运行画面的浏览器实测截图（Edge headless + WebGL / CDP），非示意图。
+
+| 首页 | 魔方录入 |
+| :---: | :---: |
+| ![首页 3D 预览](docs/screenshots/home.png) | ![魔方录入与合法性检查](docs/screenshots/input.png) |
+| *实时 3D 预览、核心功能与还原流程* | *六面九宫格、3D 同步与 10 项校验* |
+
+| 智能还原 | 练习中心 |
+| :---: | :---: |
+| ![智能还原页](docs/screenshots/solve.png) | ![练习中心结算](docs/screenshots/practice.png) |
+| *Worker 求解、回放验证闸门与步骤列表* | *计时、手动还原、六面同色自动结算与成绩* |
+
+完整六页界面与功能汇总见 [界面与功能汇总海报](posters/cube-magic-academy-poster.png)，更多实测截图与验收记录见 `docs/TEST_REPORT.md`。
+
 ## 目录结构（摘要）
 
 ```
@@ -73,6 +89,8 @@ src/
 └── styles/        theme.css（设计 token）、globals.css
 tests/             Vitest 单元测试（11 个文件 / 106 个用例）
 docs/              架构、求解、动画、测试报告、后续路线
+docs/screenshots/  README 引用的界面实测截图
+posters/           界面与功能汇总海报（HTML 源 + PNG）
 ```
 
 ## 文档索引
