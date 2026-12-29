@@ -1,0 +1,76 @@
+@import './theme.css';
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-soft);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 999px;
+    border: 2px solid var(--color-background);
+  }
+}
+
+/* 玻璃拟态卡片：低透明背景 + 细边框，避免滥用发光与渐变 */
+@utility glass {
+  background-color: color-mix(in srgb, var(--color-card) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border) 78%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+@utility panel {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-primary-soft), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 深色科技风背景：极淡的网格与两处柔光，避免大面积渐变与发光 */
+.app-backdrop {
+  background-image:
+    radial-gradient(60% 45% at 50% -10%, color-mix(in srgb, var(--color-primary) 9%, transparent), transparent 70%),
+    radial-gradient(45% 35% at 90% 20%, color-mix(in srgb, var(--color-accent) 6%, transparent), transparent 70%),
+    linear-gradient(to right, color-mix(in srgb, var(--color-border) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-border) 22%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  mask-image: linear-gradient(to bottom, black 0%, black 45%, transparent 100%);
+}

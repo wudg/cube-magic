@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+/* Tailwind v4 CSS-first 设计 token —— 全站颜色唯一来源 */
+@theme {
+  --color-background: #070b18;
+  --color-background-soft: #0a1020;
+  --color-card: #0f1628;
+  --color-card-raised: #141d34;
+  --color-card-foreground: #e9eefb;
+  --color-muted: #1a243c;
+  --color-muted-foreground: #8b9ab8;
+  --color-border: #24314f;
+  --color-border-strong: #33436b;
+
+  --color-primary: #3b82f6;
+  --color-primary-soft: #60a5fa;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #a855f7;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  --color-foreground: #e9eefb;
+
+  --font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+}

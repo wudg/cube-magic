@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>魔方魔法学院 · 界面与功能汇总海报</title>
+<style>
+  :root {
+    --bg: #070b18; --soft: #0a1020; --card: #0f1628; --raised: #141d34;
+    --fg: #e9eefb; --muted: #8b9ab8; --border: #24314f; --border-strong: #33436b;
+    --primary: #3b82f6; --primary-soft: #60a5fa; --accent: #a855f7;
+    --success: #22c55e; --warning: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 1800px; overflow: hidden; }
+  body {
+    font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+    color: var(--fg);
+    background:
+      radial-gradient(900px 520px at 12% -6%, rgba(59,130,246,.20), transparent 65%),
+      radial-gradient(760px 520px at 92% 8%, rgba(168,85,247,.15), transparent 66%),
+      radial-gradient(700px 500px at 50% 105%, rgba(34,197,94,.07), transparent 70%),
+      linear-gradient(180deg, #070b18 0%, #080e1d 55%, #070b18 100%);
+    padding: 44px 56px 36px;
+    display: flex; flex-direction: column; gap: 22px;
+  }
+  .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace; }
+  .eyebrow { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--primary-soft); font-weight: 600; }
+  .gradient-text { background: linear-gradient(100deg, #93c5fd 0%, #60a5fa 40%, #c084fc 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- Header ---------- */
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+  .brand { display: flex; align-items: center; gap: 22px; }
+  .logo { width: 76px; height: 76px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 3px; padding: 6px; border-radius: 16px; background: #0b1325; border: 1px solid var(--border-strong); box-shadow: 0 12px 32px rgba(59,130,246,.22); transform: rotate(-6deg); }
+  .logo i { border-radius: 3px; }
+  h1 { font-size: 54px; font-weight: 650; letter-spacing: .02em; line-height: 1.12; }
+  .en { margin-top: 6px; font-size: 17px; letter-spacing: .16em; color: var(--muted); }
+  .slogan { margin-top: 14px; font-size: 17px; color: #b8c6e2; letter-spacing: .02em; }
+  .head-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-top: 6px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 8px 15px; font-size: 13px; font-weight: 600; border: 1px solid rgba(96,165,250,.35); background: rgba(59,130,246,.11); color: #bfdbfe; }
+  .pill.purple { border-color: rgba(168,85,247,.38); background: rgba(168,85,247,.12); color: #d8b4fe; }
+  .pill.green { border-color: rgba(34,197,94,.32); background: rgba(34,197,94,.10); color: #86efac; }
+  .head-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* ---------- Stats ---------- */
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .stat { border: 1px solid var(--border); border-radius: 12px; background: linear-gradient(160deg, rgba(20,29,52,.9), rgba(10,16,32,.9)); padding: 14px 12px 12px; }
+  .stat b { display: block; font-size: 30px; font-weight: 600; line-height: 1; color: var(--primary-soft); }
+  .stat span { display: block; margin-top: 8px; font-size: 12px; color: var(--muted); }
+
+  /* ---------- Section title ---------- */
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .sec-head h2 { font-size: 21px; font-weight: 600; letter-spacing: .01em; }
+  .sec-head p { font-size: 12px; color: var(--muted); }
+
+  /* ---------- Flow ---------- */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; position: relative; }
+  .flow-step { border: 1px solid var(--border); border-radius: 12px; background: rgba(15,22,40,.8); padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .flow-step .n { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(96,165,250,.4); background: rgba(59,130,246,.12); color: #bfdbfe; font-size: 13px; }
+  .flow-step h3 { font-size: 15px; font-weight: 600; }
+  .flow-step p { font-size: 11.5px; color: var(--muted); margin-top: 5px; line-height: 1.55; }
+
+  /* ---------- Gallery ---------- */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .shot { border: 1px solid var(--border); border-radius: 13px; overflow: hidden; background: var(--card); }
+  .shot .img { height: 226px; overflow: hidden; background: #070b18; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .shot .cap { padding: 10px 13px 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .shot .cap strong { font-size: 13px; font-weight: 600; }
+  .shot .cap em { font-style: normal; font-size: 11px; color: var(--primary-soft); }
+  .shot .cap small { display: block; font-size: 10.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .shot .cap .left { min-width: 0; }
+
+  /* ---------- Modules ---------- */
+  .modules { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; }
+  .panel { border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(170deg, rgba(15,22,40,.92), rgba(10,16,32,.92)); padding: 18px 20px; }
+  .panel h3 { font-size: 15px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .panel h3::before { content: ''; width: 3px; height: 14px; border-radius: 2px; background: var(--primary-soft); display: inline-block; }
+  .rows { display: grid; gap: 7px; }
+  .row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 12.5px; line-height: 1.5; }
+  .row b { color: var(--primary-soft); font-weight: 600; }
+  .row .route { font-size: 11px; color: var(--accent); font-weight: 600; }
+  .row span { color: #b8c6e2; }
+  .rules { display: grid; gap: 9px; }
+  .rule { display: flex; gap: 9px; font-size: 12px; line-height: 1.55; color: #b8c6e2; }
+  .rule i { flex: none; width: 7px; height: 7px; margin-top: 6px; border-radius: 50%; background: var(--success); }
+  .rule.p i { background: var(--accent); }
+  .rule.w i { background: var(--warning); }
+  .rule strong { color: var(--fg); font-weight: 600; }
+  .stack { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11.5px; line-height: 1.8; color: var(--muted); }
+  .stack b { color: #cbd8f2; font-weight: 600; }
+
+  /* ---------- Highlights ---------- */
+  .highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .hl { border: 1px solid var(--border); border-radius: 12px; background: linear-gradient(160deg, rgba(20,29,52,.8), rgba(10,16,32,.8)); padding: 13px 15px; }
+  .hl b { display: block; font-size: 20px; font-weight: 600; line-height: 1.1; color: var(--primary-soft); }
+  .hl span { display: block; margin-top: 6px; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: auto; border-top: 1px solid var(--border); padding-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .f-left { font-size: 13px; color: #cbd8f2; }
+  .f-left b { color: var(--primary-soft); }
+  .f-right { font-size: 11.5px; color: var(--muted); text-align: right; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <i style="background:#f8fafc"></i><i style="background:#f8fafc"></i><i style="background:#ef4444"></i>
+        <i style="background:#f8fafc"></i><i style="background:#3b82f6"></i><i style="background:#f8fafc"></i>
+        <i style="background:#22c55e"></i><i style="background:#f59e0b"></i><i style="background:#f8fafc"></i>
+      </div>
+      <div>
+        <div class="eyebrow">Cube Magic Academy · Product Overview</div>
+        <h1 class="gradient-text">魔方魔法学院</h1>
+        <div class="en mono">CUBE MAGIC ACADEMY</div>
+        <div class="slogan">录入真实魔方 → 重建 3D 状态 → 自动求解 → 跟随动画一步步复原</div>
+      </div>
+    </div>
+    <div class="head-right">
+      <span class="pill green">● Phase 1–6 全部完成并验收</span>
+      <span class="pill purple">纯前端 · 无后端 · 无注册</span>
+      <span class="pill">所有计算在浏览器本地完成</span>
+      <div class="head-note mono">2026.12.28 · 6 Phases · 106 / 106 Tests</div>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b class="mono">54</b><span>色块 · 单一事实源</span></div>
+    <div class="stat"><b class="mono">18</b><span>种基础转层记法</span></div>
+    <div class="stat"><b class="mono">6</b><span>个功能页面</span></div>
+    <div class="stat"><b class="mono">10</b><span>项录入合法性检查</span></div>
+    <div class="stat"><b class="mono">22</b><span>步实测还原公式</span></div>
+    <div class="stat"><b class="mono">84<span style="font-size:15px">kB</span></b><span>首屏 gzip 体积</span></div>
+  </div>
+
+  <div class="sec-head">
+    <h2>四步还原流程</h2>
+    <p>录入 → 校验 → 求解 → 3D 逐步教学，全程真实状态驱动</p>
+  </div>
+  <div class="flow">
+    <div class="flow-step"><span class="n mono">1</span><div><h3>录入六面</h3><p>按观察方向填入 54 个色块，3D 实时同步</p></div></div>
+    <div class="flow-step"><span class="n mono">2</span><div><h3>合法性检查</h3><p>角块 / 棱块 / 翻转 / 奇偶性 10 项校验</p></div></div>
+    <div class="flow-step"><span class="n mono">3</span><div><h3>自动求解</h3><p>Kociemba 两阶段 Worker，公式回放验证后放行</p></div></div>
+    <div class="flow-step"><span class="n mono">4</span><div><h3>跟随还原</h3><p>真实转层动画逐步演示，可暂停 / 单步 / 调速</p></div></div>
+  </div>
+
+  <div class="sec-head">
+    <h2>真实界面 · 六大页面</h2>
+    <p>下列截图全部来自浏览器实测（Edge headless + WebGL / CDP）</p>
+  </div>
+  <div class="gallery">
+    <div class="shot">
+      <div class="img"><img src="assets/home.png" alt="首页" /></div>
+      <div class="cap"><div class="left"><strong>首页</strong><small>实时 3D 预览、核心功能与还原流程</small></div><em class="mono">/</em></div>
+    </div>
+    <div class="shot">
+      <div class="img"><img src="assets/lab.png" alt="3D 实验室" /></div>
+      <div class="cap"><div class="left"><strong>3D 引擎实验室</strong><small>18 种转动、随机打乱、速度与视角控制</small></div><em class="mono">/lab</em></div>
+    </div>
+    <div class="shot">
+      <div class="img"><img src="assets/input.png" alt="魔方录入" /></div>
+      <div class="cap"><div class="left"><strong>魔方录入</strong><small>六面九宫格、3D 贴纸点击、10 项校验通过</small></div><em class="mono">/input</em></div>
+    </div>
+    <div class="shot">
+      <div class="img"><img src="assets/solve.png" alt="智能还原" /></div>
+      <div class="cap"><div class="left"><strong>智能还原</strong><small>Worker 求解、步骤列表、一键自动还原</small></div><em class="mono">/solve</em></div>
+    </div>
+    <div class="shot">
+      <div class="img"><img src="assets/basics.png" alt="基础教学" /></div>
+      <div class="cap"><div class="left"><strong>基础教学</strong><small>5 章节，18 种记法在真实 3D 上演示</small></div><em class="mono">/basics</em></div>
+    </div>
+    <div class="shot">
+      <div class="img"><img src="assets/practice.png" alt="练习中心" /></div>
+      <div class="cap"><div class="left"><strong>练习中心</strong><small>计时、步数统计、个人最佳与本地历史</small></div><em class="mono">/practice</em></div>
+    </div>
+  </div>
+
+  <div class="modules">
+    <div class="panel">
+      <h3>功能汇总 · 六大页面</h3>
+      <div class="rows">
+        <div class="row"><b><span class="route mono">/</span> 首页</b><span>实时 3D 魔方预览、四大核心能力、四步还原流程与全站导航</span></div>
+        <div class="row"><b><span class="route mono">/lab</span> 实验室</b><span>18 种转层记法、随机打乱、复位、4 档速度、视角控制、facelet 状态栏</span></div>
+        <div class="row"><b><span class="route mono">/input</span> 录入</b><span>六面颜色面板、观察方向提示、3D 贴纸拾取、10 项校验、刷新恢复</span></div>
+        <div class="row"><b><span class="route mono">/solve</span> 还原</b><span>Web Worker 求解、回放验证闸门、步骤说明、一键自动还原、暂停 / 单步 / 跳转 / 调速</span></div>
+        <div class="row"><b><span class="route mono">/basics</span> 教学</b><span>结构 / 六面配色 / 转动记法 / 观察方向 / 完整流程 5 章节，记法 3D 交互演示</span></div>
+        <div class="row"><b><span class="route mono">/practice</span> 练习</b><span>20 步随机合法打乱、手动还原计时、步数统计、六面同色自动结算、localStorage 成绩</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>核心契约与技术栈</h3>
+      <div class="rules">
+        <div class="rule"><i></i><div><strong>单一事实源</strong>：全站一份 Facelets（54 字符，URFDLB），3D / 校验 / 求解 / 教学 / 练习全部派生</div></div>
+        <div class="rule p"><i></i><div><strong>两道闸门</strong>：录入 10 项校验 + 求解公式逻辑层回放至完成态才放行教学</div></div>
+        <div class="rule w"><i></i><div><strong>动画末态断言</strong>：渲染反推结果必须等于 applyMove，不一致立即报错</div></div>
+        <div class="rule"><i></i><div><strong>不虚构</strong>：无随机公式冒充解，教学说明由公式机械派生，不编造 CFOP</div></div>
+      </div>
+      <div class="stack">
+        <b>React 19 + TypeScript 5.9 + Vite 8</b> · Tailwind CSS v4 · Zustand<br />
+        <b>Three.js + @react-three/fiber + drei</b> · 27 个 Cubie 真实转层<br />
+        <b>cubejs (Kociemba Two-Phase)</b> 置于 Web Worker · Vitest · ESLint<br />
+        路由级 lazy 代码分割，Three.js 拆为独立长缓存 chunk
+      </div>
+    </div>
+  </div>
+
+  <div class="highlights">
+    <div class="hl"><b class="mono">1.6–4.8s</b><span>真实 Worker 求解约 21–22 步，公式经回放验证闸门放行</span></div>
+    <div class="hl"><b class="mono">9–10s</b><span>一键自动还原 22 步播放完成，结束六面同色、100% 进度</span></div>
+    <div class="hl"><b class="mono">15.73s / 20 步</b><span>练习闭环实测：打乱 → 计时 → 手动还原 → 自动结算入档</span></div>
+    <div class="hl"><b class="mono">106 / 106</b><span>单测通过 · lint 0 警告 · build 无告警 · 390px 无横向溢出</span></div>
+  </div>
+
+  <footer>
+    <div class="f-left">本地访问 <b class="mono">http://127.0.0.1:5173/</b> &nbsp;·&nbsp; 启动命令 <b class="mono">npm run dev</b> &nbsp;·&nbsp; <b class="mono">npm run build &amp;&amp; npm run preview</b> 预览生产构建</div>
+    <div class="f-right">实测：求解 1.6–4.8s / 22 步播放约 9–10s / 练习闭环 15.73s · 20 步<br />390px 响应式无溢出 · console 错误为空 · 106 个单测全通过</div>
+  </footer>
+
+</body>
+</html>
